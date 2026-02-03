@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Neon Flap 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+
+  <!-- UI Overlay container -->
+  <div id="ui-layer">
+
+    <!-- Score HUD -->
+    <div id="score-hud">0</div>
+
+    <!-- Combo Counter -->
+    <div id="combo-hud">x<span id="combo-value">1</span></div>
+
+    <!-- Score Popups Container -->
+    <div id="score-popups"></div>
+
+    <!-- XP Bar -->
+    <div id="xp-container">
+      <div id="level-badge">LVL <span id="level-value">1</span></div>
+      <div id="xp-bar">
+        <div id="xp-fill"></div>
+      </div>
+    </div>
+
+    <!-- Level Up Overlay -->
+    <div id="level-up-overlay">
+      <h2>LEVEL UP!</h2>
+      <div id="new-level">2</div>
+      <p id="theme-name" class="theme-name"></p>
+      <p id="unlock-message"></p>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+      <h1>NEON FLAP 3D</h1>
+      <p>Press <span class="highlight">SPACE</span> or <span class="highlight">TAP</span> to jump</p>
+
+      <div class="skin-selector">
+        <p>CHOOSE YOUR SHAPE</p>
+        <div class="skins">
+          <button data-skin="sphere" class="skin-btn active">●</button>
+          <button data-skin="box" class="skin-btn locked">■</button>
+          <button data-skin="octahedron" class="skin-btn locked">♦</button>
+          <button data-skin="torus" class="skin-btn locked">◎</button>
+        </div>
+        <p class="unlock-hint">Unlock shapes by leveling up!</p>
+      </div>
+
+      <button id="start-btn">▶ START</button>
+      <div id="countdown" class="countdown"></div>
+
+      <p class="best-score">Best: <span id="start-best">0</span></p>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="screen">
+      <h2>GAME OVER</h2>
+      <div class="score-row">
+        <div class="score-box">
+          <p>Score</p>
+          <div id="final-score">0</div>
+        </div>
+        <div class="score-box">
+          <p>Best</p>
+          <div id="best-score">0</div>
+        </div>
+      </div>
+      <p id="max-combo" class="max-combo"></p>
+      <button id="restart-btn">RESTART</button>
+    </div>
+
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
